@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="uml" name="Diagramme UML">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" page="1" pageWidth="1600" pageHeight="1200">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="340" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="un" value="Utilisateur" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="u" vertex="1">
+          <mxGeometry x="0" y="0" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ua" value="- id : UUID&lt;br&gt;- nom : String&lt;br&gt;- courriel : String&lt;br&gt;- telephone : String" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="u" vertex="1">
+          <mxGeometry x="0" y="40" width="340" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="uo" value="+ consulterVelos(s : Station) : List&amp;lt;Velo&amp;gt;&lt;br&gt;+ reserver(v : Velo) : Reservation&lt;br&gt;+ louer(v : Velo) : Location&lt;br&gt;+ consulterHistorique() : List&amp;lt;Location&amp;gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="u" vertex="1">
+          <mxGeometry x="0" y="138" width="340" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="470" y="40" width="300" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="rn" value="Reservation" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="r" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ra" value="- debut : DateTime&lt;br&gt;- expiration : DateTime&lt;br&gt;- statut : StatutReservation" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="r" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ro" value="+ estValide() : Boolean&lt;br&gt;+ annuler() : void&lt;br&gt;+ expirer() : void&lt;br&gt;+ convertir() : Location" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="r" vertex="1">
+          <mxGeometry x="0" y="116" width="300" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="v" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="920" y="40" width="310" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="vn" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;Velo" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="v" vertex="1">
+          <mxGeometry x="0" y="0" width="310" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="va" value="- id : UUID&lt;br&gt;- etat : EtatVelo" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="v" vertex="1">
+          <mxGeometry x="0" y="40" width="310" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="vo" value="+ estDisponible() : Boolean&lt;br&gt;+ changerEtat(e : EtatVelo) : void&lt;br&gt;+ tarifMinute() : Decimal {abstract}" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="v" vertex="1">
+          <mxGeometry x="0" y="94" width="310" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="l" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="470" y="390" width="300" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="ln" value="Location" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="l" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="la" value="- debut : DateTime&lt;br&gt;- fin : DateTime [0..1]&lt;br&gt;- montant : Decimal [0..1]" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="l" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lo" value="+ estActive() : Boolean&lt;br&gt;+ calculerPrix() : Decimal&lt;br&gt;+ terminer(s : Station) : void" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="l" vertex="1">
+          <mxGeometry x="0" y="116" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="920" y="400" width="310" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="sn" value="Station" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="s" vertex="1">
+          <mxGeometry x="0" y="0" width="310" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sa" value="- adresse : String&lt;br&gt;- capaciteMax : Integer" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="s" vertex="1">
+          <mxGeometry x="0" y="40" width="310" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="so" value="+ placesDisponibles() : Integer&lt;br&gt;+ velosDisponibles() : List&amp;lt;Velo&amp;gt;&lt;br&gt;+ accueillir(v : Velo) : void&lt;br&gt;+ retirer(v : Velo) : void" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="s" vertex="1">
+          <mxGeometry x="0" y="94" width="310" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="40" y="410" width="300" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="an" value="Administrateur" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="a" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aa" value="- id : UUID" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="a" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ao" value="+ ajouter(v : Velo, s : Station) : void&lt;br&gt;+ supprimer(v : Velo) : void&lt;br&gt;+ mettreEnMaintenance(v : Velo) : void" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="a" vertex="1">
+          <mxGeometry x="0" y="72" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="40" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cn" value="VeloClassique" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="c" vertex="1">
+          <mxGeometry x="0" y="0" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ca" value="" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="c" vertex="1">
+          <mxGeometry x="0" y="40" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="co" value="+ tarifMinute() : Decimal" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="c" vertex="1">
+          <mxGeometry x="0" y="68" width="250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="220" width="250" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="en" value="VeloElectrique" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="e" vertex="1">
+          <mxGeometry x="0" y="0" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ea" value="- niveauBatterie : Integer" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="e" vertex="1">
+          <mxGeometry x="0" y="40" width="250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="eo" value="+ tarifMinute() : Decimal&lt;br&gt;+ lireBatterie() : Integer" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="e" vertex="1">
+          <mxGeometry x="0" y="72" width="250" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="470" y="760" width="300" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="pn" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;Paiement" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="p" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pa" value="- montant : Decimal&lt;br&gt;- date : DateTime&lt;br&gt;- statut : StatutPaiement" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="p" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="po" value="+ effectuer() : Boolean {abstract}" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="p" vertex="1">
+          <mxGeometry x="0" y="116" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="100" y="970" width="300" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="bn" value="PaiementCarte" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="b" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ba" value="- jetonCarte : String" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="b" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="bo" value="+ effectuer() : Boolean" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="b" vertex="1">
+          <mxGeometry x="0" y="72" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="w" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="830" y="970" width="300" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="wn" value="PaiementPortefeuille" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="w" vertex="1">
+          <mxGeometry x="0" y="0" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wa" value="- referencePortefeuille : String" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="w" vertex="1">
+          <mxGeometry x="0" y="40" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="wo" value="+ effectuer() : Boolean" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="w" vertex="1">
+          <mxGeometry x="0" y="72" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="450" width="250" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="evn" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;EtatVelo" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="ev" vertex="1">
+          <mxGeometry x="0" y="0" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eva" value="DISPONIBLE&lt;br&gt;RESERVE&lt;br&gt;EN_LOCATION&lt;br&gt;EN_MAINTENANCE" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="ev" vertex="1">
+          <mxGeometry x="0" y="40" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="evo" value="" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="ev" vertex="1">
+          <mxGeometry x="0" y="138" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="er" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="40" y="730" width="250" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="ern" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;StatutReservation" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="er" vertex="1">
+          <mxGeometry x="0" y="0" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="era" value="ACTIVE&lt;br&gt;EXPIREE&lt;br&gt;ANNULEE&lt;br&gt;CONVERTIE" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="er" vertex="1">
+          <mxGeometry x="0" y="40" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="ero" value="" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="er" vertex="1">
+          <mxGeometry x="0" y="138" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ep" value="" style="group;" parent="1" vertex="1">
+          <mxGeometry x="1250" y="850" width="250" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="epn" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;StatutPaiement" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;align=center;fontStyle=1;fillColor=#dae8fc;strokeColor=#52677d;" parent="ep" vertex="1">
+          <mxGeometry x="0" y="0" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="epa" value="EN_ATTENTE&lt;br&gt;ACCEPTE&lt;br&gt;REFUSE" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="ep" vertex="1">
+          <mxGeometry x="0" y="40" width="250" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="epo" value="" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#ffffff;strokeColor=#52677d;" parent="ep" vertex="1">
+          <mxGeometry x="0" y="116" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ur" value="effectue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.3;endArrow=none;" edge="1" parent="1" source="u" target="r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="urs" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ur">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ur">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rv" value="concerne" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;entryX=0;entryY=0.4;endArrow=none;" edge="1" parent="1" source="r" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rvs" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rv">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rvt" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rv">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ul" value="historique" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;entryX=0;entryY=0.2;endArrow=none;" edge="1" parent="1" source="u" target="l">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="320" />
+              <mxPoint x="400" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uls" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ul">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ult" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ul">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rl" value="origine" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;endArrow=none;" edge="1" parent="1" source="r" target="l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rls" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rl">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rlt" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rl">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lv" value="utilise" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.8;endArrow=none;" edge="1" parent="1" source="l" target="v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="440" />
+              <mxPoint x="850" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lvs" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="lv">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lvt" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="lv">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sv" value="abrite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=0;endArrow=none;" edge="1" parent="1" source="s" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="svs" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="sv">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="svt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="sv">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ls1" value="départ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.4;endArrow=none;" edge="1" parent="1" source="l" target="s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ls1s" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ls1">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ls1t" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ls1">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ls2" value="retour" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;entryX=0;entryY=0.8;endArrow=none;" edge="1" parent="1" source="l" target="s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ls2s" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ls2">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ls2t" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ls2">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cv" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;entryX=1;entryY=0.25;endArrow=block;endFill=0;" edge="1" parent="1" source="c" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elv" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;entryX=1;entryY=0.75;endArrow=block;endFill=0;" edge="1" parent="1" source="e" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lp" value="règlement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;endArrow=none;" edge="1" parent="1" source="l" target="p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lps" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="lp">
+          <mxGeometry x="-0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lpt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="lp">
+          <mxGeometry x="0.88" y="-15" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;" edge="1" parent="1" source="b" target="p">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="950" />
+              <mxPoint x="530" y="950" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;" edge="1" parent="1" source="w" target="p">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="950" />
+              <mxPoint x="710" y="950" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="av" value="gère" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;strokeColor=#344054;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.2;entryX=0.5;entryY=0;endArrow=open;dashed=1;" edge="1" parent="1" source="a" target="v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="460" />
+              <mxPoint x="20" y="10" />
+              <mxPoint x="1070" y="10" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notes" value="Contraintes UML :&lt;br&gt;{Utilisateur : au plus une location active}&lt;br&gt;{Velo : au plus une réservation valide et une location active, états exclusifs}&lt;br&gt;{Reservation : expiration = debut + 15 min ; conversion facultative}&lt;br&gt;{Station : nombre de vélos ≤ capaciteMax ; retour seulement si place libre}&lt;br&gt;{Location : fin absente si active ; retour possible dans une autre station}&lt;br&gt;{Prix = durée en minutes × tarifMinute() du vélo}&lt;br&gt;{Paiement : au plus un paiement accepté par location ; autres = tentatives}&lt;br&gt;{Batterie : 0..100 % ; suppression logique pour conserver l’historique}" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;spacingTop=8;" parent="1" vertex="1">
+          <mxGeometry x="900" y="680" width="335" height="245" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

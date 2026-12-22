@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-22T18:04:00.000Z" agent="Gemini" version="24.7.17" compressed="false" type="device">
+  <diagram id="bike-rental-uml" name="Diagramme de classes UML">
+    <mxGraphModel dx="1680" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        
+        <mxCell id="cls_utilisateur" value="Utilisateur" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="290" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_utilisateur_attr" value="- idUtilisateur : UUID&#xa;- nom : String&#xa;- prenom : String&#xa;- email : String&#xa;- telephone : String&#xa;- statutCompte : StatutCompte" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_utilisateur">
+          <mxGeometry y="30" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_utilisateur_meth" value="+ sInscrire() : void&#xa;+ seConnecter() : Boolean&#xa;+ rechercherVelos(stationId : UUID) : List&lt;Velo&gt;&#xa;+ demarrerLocation(veloId : UUID, stationId : UUID) : Location&#xa;+ retournerVelo(locationId : UUID, stationId : UUID) : Facture" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_utilisateur">
+          <mxGeometry y="140" width="290" height="100" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_station" value="Station" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="660" y="60" width="290" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_station_attr" value="- idStation : UUID&#xa;- nom : String&#xa;- adresse : String&#xa;- capaciteMax : Integer&#xa;- estActive : Boolean" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_station">
+          <mxGeometry y="30" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_station_meth" value="+ getPlacesDisponibles() : Integer&#xa;+ ajouterVelo(velo : Velo) : Boolean&#xa;+ retirerVelo(veloId : UUID) : Velo" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_station">
+          <mxGeometry y="125" width="290" height="85" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_velo" value="Velo" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="60" width="290" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_attr" value="# idVelo : UUID&#xa;# matricule : String&#xa;# tarifMinute : Decimal&#xa;# statut : StatutVelo&#xa;# kilometrage : Float" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo">
+          <mxGeometry y="30" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_meth" value="+ calculerCout(dureeMinutes : Integer) : Decimal&#xa;+ changerStatut(statut : StatutVelo) : void&#xa;+ estDisponible() : Boolean" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo">
+          <mxGeometry y="125" width="290" height="100" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_velo_elec" value="VeloElectrique" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="380" width="260" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_elec_attr" value="- niveauBatterie : Integer&#xa;- autonomieRestanteKm : Float&#xa;- supplementMinute : Decimal" style="text;strokeColor=#9673a6;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo_elec">
+          <mxGeometry y="30" width="260" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_elec_meth" value="+ calculerCout(dureeMinutes : Integer) : Decimal&#xa;+ recharger(pourcentage : Integer) : void" style="text;strokeColor=#9673a6;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo_elec">
+          <mxGeometry y="105" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_velo_mech" value="VeloMecanique" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="380" width="240" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_mech_attr" value="- nombreVitesses : Integer&#xa;- typeFreins : String" style="text;strokeColor=#9673a6;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo_mech">
+          <mxGeometry y="30" width="240" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_velo_mech_meth" value="+ verifierTransmission() : Boolean" style="text;strokeColor=#9673a6;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_velo_mech">
+          <mxGeometry y="105" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_location" value="Location" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="310" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_location_attr" value="- idLocation : UUID&#xa;- dateDebut : DateTime&#xa;- dateFin : DateTime&#xa;- statut : StatutLocation&#xa;- montantTotal : Decimal" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_location">
+          <mxGeometry y="30" width="310" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_location_meth" value="+ cloturer(dateRetour : DateTime, stationRetourId : UUID) : void&#xa;+ calculerDureeMinutes() : Integer&#xa;+ genererFacture() : Facture" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_location">
+          <mxGeometry y="135" width="310" height="120" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_facture" value="Facture" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="60" y="790" width="310" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_facture_attr" value="- idFacture : UUID&#xa;- dateEmission : DateTime&#xa;- montantHT : Decimal&#xa;- taxes : Decimal&#xa;- montantTTC : Decimal&#xa;- estPayee : Boolean" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_facture">
+          <mxGeometry y="30" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_facture_meth" value="+ calculerTotal() : Decimal&#xa;+ marquerPayee() : void" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_facture">
+          <mxGeometry y="140" width="310" height="85" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="cls_paiement" value="Paiement" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="600" y="790" width="310" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_paiement_attr" value="- idPaiement : UUID&#xa;- montant : Decimal&#xa;- datePaiement : DateTime&#xa;- methode : MethodePaiement&#xa;- statut : StatutPaiement&#xa;- referenceTransaction : String" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_paiement">
+          <mxGeometry y="30" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_paiement_meth" value="+ executer() : Boolean&#xa;+ rembourser(montant : Decimal) : Boolean" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_paiement">
+          <mxGeometry y="140" width="310" height="95" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="enum_statut_velo" value="&lt;&lt;enumeration&gt;&gt;&#xa;StatutVelo" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="670" width="180" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="enum_statut_velo_val" value="DISPONIBLE&#xa;EN_LOCATION&#xa;EN_MAINTENANCE&#xa;HORS_SERVICE" style="text;strokeColor=#666666;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="enum_statut_velo">
+          <mxGeometry y="42" width="180" height="103" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="enum_statut_loc" value="&lt;&lt;enumeration&gt;&gt;&#xa;StatutLocation" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="670" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="enum_statut_loc_val" value="EN_COURS&#xa;TERMINEE&#xa;ANNULEE" style="text;strokeColor=#666666;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="enum_statut_loc">
+          <mxGeometry y="42" width="180" height="88" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="enum_meth_paiement" value="&lt;&lt;enumeration&gt;&gt;&#xa;MethodePaiement" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="860" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="enum_meth_paiement_val" value="CARTE_BANCAIRE&#xa;APPLE_PAY&#xa;GOOGLE_PAY" style="text;strokeColor=#666666;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="enum_meth_paiement">
+          <mxGeometry y="42" width="180" height="88" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="enum_statut_paiement" value="&lt;&lt;enumeration&gt;&gt;&#xa;StatutPaiement" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="860" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="enum_statut_paiement_val" value="EN_ATTENTE&#xa;REUSSI&#xa;ECHOUE&#xa;REMBOURSE" style="text;strokeColor=#666666;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="enum_statut_paiement">
+          <mxGeometry y="42" width="180" height="88" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="rel_user_loc" value="effectue" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cls_utilisateur" target="cls_location">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_user_loc_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_user_loc">
+          <mxGeometry x="-0.75" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_user_loc_n" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_user_loc">
+          <mxGeometry x="0.75" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_loc_facture" value="genere" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cls_location" target="cls_facture">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_loc_fact_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_facture">
+          <mxGeometry x="-0.7" y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_loc_fact_01" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_facture">
+          <mxGeometry x="0.7" y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_facture_paiement" value="reglee par" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cls_facture" target="cls_paiement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_fact_pay_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_facture_paiement">
+          <mxGeometry x="-0.72" y="-14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_fact_pay_n" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_facture_paiement">
+          <mxGeometry x="0.72" y="-14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_station_velo" value="accueille" style="endArrow=open;endFill=0;startArrow=diamond;startFill=0;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cls_station" target="cls_velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_stat_velo_1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_station_velo">
+          <mxGeometry x="-0.75" y="-14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_stat_velo_n" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_station_velo">
+          <mxGeometry x="0.75" y="-14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_loc_velo" value="concerne" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_location" target="cls_velo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="509" />
+              <mxPoint x="530" y="229" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_loc_velo_n" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_velo">
+          <mxGeometry x="-0.82" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_loc_velo_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_velo">
+          <mxGeometry x="0.88" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_loc_station_dep" value="depart" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_location" target="cls_station">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="458" />
+              <mxPoint x="470" y="196" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_loc_dep_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_station_dep">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_loc_station_ret" value="retour" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_location" target="cls_station">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="560" />
+              <mxPoint x="500" y="238" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_loc_ret_01" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_loc_station_ret">
+          <mxGeometry x="0.85" y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_inh_elec" value="" style="endArrow=block;endFill=0;html=1;rounded=0;strokeColor=#333333;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_velo_elec" target="cls_velo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="330" />
+              <mxPoint x="1312" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="rel_inh_mech" value="" style="endArrow=block;endFill=0;html=1;rounded=0;strokeColor=#333333;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_velo_mech" target="cls_velo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="330" />
+              <mxPoint x="1457" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

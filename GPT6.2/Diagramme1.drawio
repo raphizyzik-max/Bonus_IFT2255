@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram id="velo-uml" name="Diagramme de classes">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="1000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" value="Utilisateur" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ua" value="- id : UUID&#10;- nom : String&#10;- email : String" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="u">
+          <mxGeometry x="0" y="36" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="uo" value="+ louer(vélo : Vélo) : Location&#10;+ retourner(location : Location) : void&#10;+ payer(location : Location) : Paiement" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="u">
+          <mxGeometry x="0" y="108" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="l" value="Location" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="70" width="350" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="la" value="- id : UUID&#10;- début : DateTime&#10;- fin : DateTime [0..1]&#10;- montant : Decimal&#10;- statut : StatutLocation" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="l">
+          <mxGeometry x="0" y="36" width="350" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="lo" value="+ démarrer() : void&#10;+ clôturer(fin : DateTime) : void&#10;+ calculerMontant() : Decimal" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="l">
+          <mxGeometry x="0" y="144" width="350" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="v" value="Vélo" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="70" width="330" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="va" value="- id : UUID&#10;- référence : String&#10;- tarifHoraire : Decimal&#10;- statut : StatutVélo" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="v">
+          <mxGeometry x="0" y="36" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vo" value="+ estDisponible() : Boolean&#10;+ marquerLoué() : void&#10;+ marquerDisponible() : void" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="v">
+          <mxGeometry x="0" y="126" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="Paiement" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="420" width="350" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pa" value="- id : UUID&#10;- montant : Decimal&#10;- date : DateTime [0..1]&#10;- statut : StatutPaiement" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="p">
+          <mxGeometry x="0" y="36" width="350" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="po" value="+ effectuer() : Boolean&#10;+ estConfirmé() : Boolean" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="p">
+          <mxGeometry x="0" y="126" width="350" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ul" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#35465a;fontSize=12;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="u" target="l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uls" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="ul">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ult" value="0..*" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="ul">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#35465a;fontSize=12;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="l" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lvs" value="0..*" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="lv">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lvt" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="lv">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#35465a;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="l" target="p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lps" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="lp">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint x="20" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lpt" value="0..*" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="lp">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="20" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="el" value="«enumeration» StatutLocation" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="330" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="ela" value="EN_COURS&#10;TERMINÉE&#10;PAYÉE" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="el">
+          <mxGeometry x="0" y="36" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="elo" value="" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="el">
+          <mxGeometry x="0" y="108" width="330" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ep" value="«enumeration» StatutPaiement" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="720" width="350" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="epa" value="EN_ATTENTE&#10;CONFIRMÉ&#10;ÉCHOUÉ" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="ep">
+          <mxGeometry x="0" y="36" width="350" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="epo" value="" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="ep">
+          <mxGeometry x="0" y="108" width="350" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="«enumeration» StatutVélo" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#35465a;fontStyle=1;fontSize=14;collapsible=0;recursiveResize=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="720" width="330" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="eva" value="DISPONIBLE&#10;LOUÉ&#10;MAINTENANCE" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="ev">
+          <mxGeometry x="0" y="36" width="330" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="evo" value="" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=8;spacingTop=5;fontSize=12;strokeColor=#35465a;fillColor=#ffffff;overflow=hidden;rounded=0;" vertex="1" parent="ev">
+          <mxGeometry x="0" y="108" width="330" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

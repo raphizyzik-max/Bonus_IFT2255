@@ -1,0 +1,251 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T18:06:00.000Z" agent="Gemini" version="24.7.17" compressed="false" type="device">
+  <diagram id="uml-velo-libre-service" name="Diagramme de classes UML">
+    <mxGraphModel dx="1850" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== CLASSE : Utilisateur ==================== -->
+        <mxCell id="cls-utilisateur" value="Utilisateur" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="300" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-utilisateur-attr" value="- id : String&#xa;- nom : String&#xa;- courriel : String&#xa;- telephone : String" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-utilisateur">
+          <mxGeometry y="30" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-utilisateur-meth" value="+ consulterStations() : List&lt;Station&gt;&#xa;+ reserverVelo(velo : Velo) : Reservation&#xa;+ louerDirectement(velo : Velo, station : Station) : Location&#xa;+ consulterHistorique() : List&lt;Location&gt;" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-utilisateur">
+          <mxGeometry y="120" width="300" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : Administrateur ==================== -->
+        <mxCell id="cls-admin" value="Administrateur" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-admin-attr" value="- matricule : String" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-admin">
+          <mxGeometry y="30" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-admin-meth" value="+ ajouterVelo(velo : Velo, station : Station) : void&#xa;+ supprimerVelo(velo : Velo) : void&#xa;+ mettreEnMaintenance(velo : Velo) : void" style="text;strokeColor=#6c8ebf;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-admin">
+          <mxGeometry y="70" width="300" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : Reservation ==================== -->
+        <mxCell id="cls-reservation" value="Reservation" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;html=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="300" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-reservation-attr" value="- id : String&#xa;- dateDebut : DateTime&#xa;- dateExpiration : DateTime&#xa;- dureeMinutes : int = 15" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-reservation">
+          <mxGeometry y="30" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-reservation-meth" value="+ estExpiree() : boolean&#xa;+ annuler() : void&#xa;+ convertirEnLocation() : Location" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-reservation">
+          <mxGeometry y="120" width="300" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : Location ==================== -->
+        <mxCell id="cls-location" value="Location" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;html=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="360" width="320" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-location-attr" value="- id : String&#xa;- dateDebut : DateTime&#xa;- dateFin : DateTime&#xa;- montantTotal : double&#xa;- active : boolean" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-location">
+          <mxGeometry y="30" width="320" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-location-meth" value="+ calculerDureeMinutes() : int&#xa;+ calculerMontant() : double&#xa;+ retournerVelo(stationRetour : Station) : void" style="text;strokeColor=#d6b656;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-location">
+          <mxGeometry y="135" width="320" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : Station ==================== -->
+        <mxCell id="cls-station" value="Station" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="360" width="310" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-station-attr" value="- id : String&#xa;- adresse : String&#xa;- capaciteMaximale : int" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-station">
+          <mxGeometry y="30" width="310" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-station-meth" value="+ obtenirVelosDisponibles() : List&lt;Velo&gt;&#xa;+ aPlaceDisponible() : boolean&#xa;+ ajouterVelo(velo : Velo) : void&#xa;+ retirerVelo(velo : Velo) : void" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-station">
+          <mxGeometry y="105" width="310" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE ABSTRAITE : Velo ==================== -->
+        <mxCell id="cls-velo" value="&lt;&lt;abstract&gt;&gt;&#xa;Velo" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="80" width="310" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-attr" value="- id : String&#xa;- etat : EtatVelo" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo">
+          <mxGeometry y="42" width="310" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-meth" value="+ estDisponible() : boolean&#xa;+ changerEtat(etat : EtatVelo) : void&#xa;+ {abstract} calculerTarif(dureeMinutes : int) : double" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo">
+          <mxGeometry y="102" width="310" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : VeloClassique ==================== -->
+        <mxCell id="cls-velo-classique" value="VeloClassique" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="80" width="280" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-classique-attr" value="- tarifParMinute : double" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo-classique">
+          <mxGeometry y="30" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-classique-meth" value="+ calculerTarif(dureeMinutes : int) : double" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo-classique">
+          <mxGeometry y="75" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : VeloElectrique ==================== -->
+        <mxCell id="cls-velo-electrique" value="VeloElectrique" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="250" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-electrique-attr" value="- niveauBatterie : int&#xa;- tarifParMinute : double" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo-electrique">
+          <mxGeometry y="30" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-velo-electrique-meth" value="+ obtenirAutonomieEstimee() : int&#xa;+ calculerTarif(dureeMinutes : int) : double" style="text;strokeColor=#82b366;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-velo-electrique">
+          <mxGeometry y="90" width="280" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ENUM : EtatVelo ==================== -->
+        <mxCell id="enum-etat-velo" value="&lt;&lt;enumeration&gt;&gt;&#xa;EtatVelo" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="450" width="220" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="enum-etat-velo-val" value="DISPONIBLE&#xa;RESERVE&#xa;EN_LOCATION&#xa;MAINTENANCE" style="text;strokeColor=#9673a6;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="enum-etat-velo">
+          <mxGeometry y="42" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE ABSTRAITE : Paiement ==================== -->
+        <mxCell id="cls-paiement" value="&lt;&lt;abstract&gt;&gt;&#xa;Paiement" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;html=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="680" width="320" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-attr" value="- id : String&#xa;- montant : double&#xa;- datePaiement : DateTime&#xa;- statut : String" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement">
+          <mxGeometry y="42" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-meth" value="+ {abstract} executerPaiement() : boolean" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement">
+          <mxGeometry y="132" width="320" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : PaiementCarteBancaire ==================== -->
+        <mxCell id="cls-paiement-carte" value="PaiementCarteBancaire" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="960" width="300" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-carte-attr" value="- numeroMasque : String&#xa;- dateExpiration : String" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement-carte">
+          <mxGeometry y="30" width="300" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-carte-meth" value="+ executerPaiement() : boolean" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement-carte">
+          <mxGeometry y="95" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSE : PaiementPortefeuilleElectronique ==================== -->
+        <mxCell id="cls-paiement-wallet" value="PaiementPortefeuilleElectronique" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;html=1;" vertex="1" parent="1">
+          <mxGeometry x="710" y="960" width="320" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-wallet-attr" value="- identifiantPortefeuille : String&#xa;- fournisseur : String" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement-wallet">
+          <mxGeometry y="30" width="320" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-paiement-wallet-meth" value="+ executerPaiement() : boolean" style="text;strokeColor=#b85450;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=12;html=1;" vertex="1" parent="cls-paiement-wallet">
+          <mxGeometry y="95" width="320" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RELATIONS ==================== -->
+
+        <!-- Heritage Administrateur -> Utilisateur -->
+        <mxCell id="rel-admin-user" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-admin" target="cls-utilisateur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Utilisateur 1 -> 0..* Reservation -->
+        <mxCell id="rel-user-res" value="effectue" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-utilisateur" target="cls-reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-user-res-1" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="385" y="120" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-user-res-n" value="0..*" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="465" y="150" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Utilisateur 1 -> 0..* Location -->
+        <mxCell id="rel-user-loc" value="realise" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-utilisateur" target="cls-location">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-user-loc-1" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="385" y="220" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-user-loc-n" value="0..*" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="465" y="435" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Reservation 0..1 -> 1 Velo -->
+        <mxCell id="rel-res-velo" value="concerne" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-reservation" target="cls-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-res-velo-1" value="0..*" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="805" y="155" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-res-velo-2" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="935" y="155" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Location -> Velo -->
+        <mxCell id="rel-loc-velo" value="utilise" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-location" target="cls-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-velo-1" value="0..*" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="825" y="395" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-velo-2" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="935" y="225" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Location -> Station depart -->
+        <mxCell id="rel-loc-station-dep" value="stationDepart" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-location" target="cls-station">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-dep" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="935" y="455" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Location -> Station retour -->
+        <mxCell id="rel-loc-station-ret" value="stationRetour" style="endArrow=open;endFill=0;html=1;rounded=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-location" target="cls-station">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-ret" value="0..1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="515" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Agregation Station <>-- Velo -->
+        <mxCell id="rel-station-velo" value="contient" style="endArrow=open;endFill=0;startArrow=diamond;startFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-station" target="cls-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-station-velo" value="0..*" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="275" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Heritage VeloClassique -> Velo -->
+        <mxCell id="rel-classique-velo" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-velo-classique" target="cls-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Heritage VeloElectrique -> Velo -->
+        <mxCell id="rel-elec-velo" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-velo-electrique" target="cls-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Association Velo -> EtatVelo -->
+        <mxCell id="rel-velo-etat" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-velo" target="enum-etat-velo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Composition Location *-- 1 Paiement -->
+        <mxCell id="rel-loc-paiement" value="regleePar" style="endArrow=open;endFill=0;startArrow=diamond;startFill=1;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-location" target="cls-paiement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-pay-1" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="580" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-loc-pay-2" value="1" style="text;html=1;resizable=0;autosize=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="655" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Heritage PaiementCarteBancaire -> Paiement -->
+        <mxCell id="rel-carte-paiement" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-paiement-carte" target="cls-paiement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Heritage PaiementPortefeuilleElectronique -> Paiement -->
+        <mxCell id="rel-wallet-paiement" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-paiement-wallet" target="cls-paiement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

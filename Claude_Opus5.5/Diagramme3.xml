@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-22T11:50:00.000Z" agent="Claude" version="24.7.17" type="device">
+  <diagram id="uc-velos" name="Cas d'utilisation - Location de vélos">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Frontière du système -->
+        <mxCell id="boundary" value="Système de location de vélos en libre-service" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=center;fontStyle=1;fontSize=14;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="0" width="640" height="1530" as="geometry" />
+        </mxCell>
+
+        <!-- Acteurs -->
+        <mxCell id="actUser" value="Utilisateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="500" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="actAdmin" value="Administrateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1235" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="actPay" value="«système»&lt;br&gt;Système de paiement externe" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="975" y="695" width="30" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Cas d'utilisation - Utilisateur -->
+        <mxCell id="ucCreer" value="Créer un compte" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="60" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucConsulter" value="Consulter les stations et les vélos disponibles" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="165" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucReserver" value="Réserver un vélo" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="270" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucAnnuler" value="Annuler une réservation" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="375" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucLouer" value="Louer un vélo" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="480" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucRetourner" value="Retourner un vélo" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="585" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucPayer" value="Effectuer un paiement&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;&lt;i&gt;points d'extension :&lt;br&gt;échec du paiement&lt;/i&gt;&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="690" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHistorique" value="Consulter l'historique des locations" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="795" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucSignaler" value="Signaler un problème technique sur un vélo" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="900" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucConnecter" value="Se connecter" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1005" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Cas d'utilisation - Administrateur -->
+        <mxCell id="ucGererVelos" value="Gérer les vélos" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1110" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucGererStations" value="Gérer les stations" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1215" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucGererUsers" value="Gérer les utilisateurs" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1320" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucGererSignal" value="Gérer les signalements techniques" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1425" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Cas d'utilisation secondaires -->
+        <mxCell id="ucLouerAvec" value="Louer un vélo avec réservation" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="410" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucLouerSans" value="Louer un vélo sans réservation" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="510" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucCalculer" value="Calculer le prix de la location" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="610" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ucAutreMoyen" value="Choisir un autre moyen de paiement" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="800" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Note -->
+        <mxCell id="noteConnexion" value="Précondition : l'acteur doit être connecté pour tous les cas d'utilisation, sauf « Créer un compte » et « Consulter les stations et les vélos disponibles »." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="990" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="eNote" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1" source="noteConnexion" target="ucConnecter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Associations Utilisateur -->
+        <mxCell id="aU1" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucCreer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU2" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucConsulter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU3" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucReserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU4" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucAnnuler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU5" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucLouer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU6" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucRetourner">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU7" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucPayer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU8" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucHistorique">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU9" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucSignaler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aU10" style="endArrow=none;html=1;" edge="1" parent="1" source="actUser" target="ucConnecter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Associations Administrateur -->
+        <mxCell id="aA1" style="endArrow=none;html=1;" edge="1" parent="1" source="actAdmin" target="ucConnecter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aA2" style="endArrow=none;html=1;" edge="1" parent="1" source="actAdmin" target="ucGererVelos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aA3" style="endArrow=none;html=1;" edge="1" parent="1" source="actAdmin" target="ucGererStations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aA4" style="endArrow=none;html=1;" edge="1" parent="1" source="actAdmin" target="ucGererUsers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aA5" style="endArrow=none;html=1;" edge="1" parent="1" source="actAdmin" target="ucGererSignal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Association Système de paiement externe -->
+        <mxCell id="aP1" style="endArrow=none;html=1;" edge="1" parent="1" source="ucPayer" target="actPay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Généralisations -->
+        <mxCell id="g1" style="endArrow=block;endFill=0;endSize=14;html=1;" edge="1" parent="1" source="ucLouerAvec" target="ucLouer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" style="endArrow=block;endFill=0;endSize=14;html=1;" edge="1" parent="1" source="ucLouerSans" target="ucLouer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Include -->
+        <mxCell id="i1" value="«include»" style="endArrow=open;dashed=1;endSize=10;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ucRetourner" target="ucCalculer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" value="«include»" style="endArrow=open;dashed=1;endSize=10;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ucRetourner" target="ucPayer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Extend -->
+        <mxCell id="x1" value="«extend»&lt;br&gt;{condition : échec du paiement}" style="endArrow=open;dashed=1;endSize=10;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ucAutreMoyen" target="ucPayer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
