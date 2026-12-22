@@ -5,13 +5,12 @@ Alors le répertoire vise a donner des example de diagrammes pour comparer les c
 
 ## Méthodologie
 
-Les trois mêmes prompts ont été soumis à Claude Opus 5.5, Gemini Helium et GPT-6.2. Chaque modèle devait produire trois diagrammes UML pour une application de location de vélos.
+Les deux mêmes prompts ont été soumis à Claude Opus 5.5, Gemini Helium et GPT-6.2. Chaque modèle devait produire deux diagrammes de classes UML pour une application de location de vélos.
 
 | Diagramme | Type | Niveau de précision | Objectif |
 | --- | --- | --- | --- |
 | 1 | Classes | Énoncé vague | Observer les choix de conception spontanés. |
 | 2 | Classes | Énoncé détaillé | Observer l'influence des exigences sur la convergence des solutions. |
-| 3 | Cas d'utilisation | Énoncé détaillé | Étendre la comparaison à un autre type de diagramme UML. |
 
 ## Structure du dépôt
 
@@ -20,15 +19,12 @@ Les trois mêmes prompts ont été soumis à Claude Opus 5.5, Gemini Helium et G
 ├── Claude_Opus5.5/
 │   ├── Diagramme1.xml
 │   ├── Diagramme2.xml
-│   └── Diagramme3.xml
 ├── Gemini_Helium/
 │   ├── Diagramme1.xml
 │   ├── Diagramme2.xml
-│   └── Diagramme3.xml
 ├── GPT6.2/
 │   ├── Diagramme1.drawio
 │   ├── Diagramme2.drawio
-│   └── Diagramme3.drawio
 ├── LICENSE
 └── README.md
 ```
@@ -87,42 +83,10 @@ Respecte les conventions UML pour les diagrammes de classes :
 
 Fournis uniquement le fichier .drawio téléchargeable, sans explications supplémentaires. Si la création de fichiers est impossible, retourne uniquement le code XML complet du fichier .drawio.
 
-### Prompt 3 — Diagramme de cas d'utilisation
-
-Conçois un diagramme de cas d'utilisation UML pour une application de gestion de location de vélos en libre-service.
-
-Les utilisateurs peuvent créer un compte, se connecter, consulter les stations et les vélos disponibles, réserver un vélo, annuler une réservation, louer un vélo, retourner un vélo, effectuer un paiement et consulter leur historique de locations.
-
-La location d'un vélo peut être effectuée avec ou sans réservation préalable.
-
-Lors du retour d'un vélo, le système calcule automatiquement le prix de la location et procède au paiement par l'intermédiaire d'un système de paiement externe.
-
-En cas d'échec du paiement, l'utilisateur peut choisir un autre moyen de paiement.
-
-Les utilisateurs peuvent également signaler un problème technique concernant un vélo.
-
-Les administrateurs peuvent gérer les vélos, les stations, les utilisateurs et les signalements techniques.
-
-Identifie les acteurs, les cas d'utilisation, les relations entre les acteurs et les cas d'utilisation ainsi que les relations include, extend et de généralisation lorsque celles-ci sont pertinentes.
-
-Représente également la frontière du système.
-
-Génère directement un fichier .drawio compatible avec diagrams.net (draw.io), au format XML non compressé.
-
-Respecte les conventions UML pour les diagrammes de cas d'utilisation :
-- Représente les acteurs par des personnages UML.
-- Représente les cas d'utilisation par des ellipses.
-- Représente la frontière du système par un rectangle nommé.
-- Respecte les conventions UML pour les relations.
-- Organise les éléments de manière lisible en évitant les chevauchements et en minimisant les croisements de relations.
-- Tous les éléments doivent être modifiables individuellement dans draw.io.
-
-Fournis uniquement le fichier .drawio téléchargeable, sans explications supplémentaires. Si la création de fichiers est impossible, retourne uniquement le code XML complet du fichier .drawio.
-
 ## Visualisation des diagrammes
 
 1. Téléchargez le fichier depuis GitHub 
-2. Ouvrez [diagrams.net](https://app.diagrams.net/) et choisissez le stockage sur votre appareil si l’application vous le demande.
+2. Ouvrez [diagrams.net](https://app.diagrams.net/) ou l'application pour des diagramme UML du choix.
 3. Cliquez sur **Ouvrir un diagramme existant**, puis sélectionnez le fichier téléchargé sur votre ordinateur.
 
 ## Remarque
