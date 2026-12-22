@@ -33,12 +33,6 @@ Les trois mêmes prompts ont été soumis à Claude Opus 5.5, Gemini Helium et G
 └── README.md
 ```
 
-| Modèle | Diagramme 1 | Diagramme 2 | Diagramme 3 |
-| --- | --- | --- | --- |
-| Claude Opus 5.5 | [Classes](Claude_Opus5.5/Diagramme1.xml) | [Classes](Claude_Opus5.5/Diagramme2.xml) | [Cas d’utilisation](Claude_Opus5.5/Diagramme3.xml) |
-| Gemini Helium | [Classes](Gemini_Helium/Diagramme1.xml) | [Classes](Gemini_Helium/Diagramme2.xml) | [Cas d’utilisation](Gemini_Helium/Diagramme3.xml) |
-| GPT-6.2 | [Classes](GPT6.2/Diagramme1.drawio) | [Classes](GPT6.2/Diagramme2.drawio) | [Cas d’utilisation](GPT6.2/Diagramme3.drawio) |
-
 ## Prompts utilisés
 
 ### Prompt 1 — Diagramme de classes avec un énoncé vague
